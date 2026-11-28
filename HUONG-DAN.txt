@@ -1,0 +1,48 @@
+HƯỚNG DẪN REPO "hsk" · HSK 2.0 · Guangyu Hanyu
+================================================
+
+Địa chỉ cho học viên:  https://guangyuhanyu.github.io/hsk/
+  - Mở thẳng một cấp:  .../hsk/#hsk1   #hsk2   #hsk3   #hsk4
+  - Mở thẳng phần ôn tập:  .../hsk/#hsk2-ontap   #hsk3-ontap   #hsk4-ontap
+  - Trang chủ không có nút dẫn vào đây; Thầy gửi link qua Zalo / tin ghim.
+
+Thư mục này đã gộp ĐẦY ĐỦ, bản mới nhất (HSK 1, 2, 3, 4 + ôn tập + bộ đọc PDF).
+Tổng khoảng 480MB, 160 file. Không file nào quá 25MB.
+
+CÁCH ĐĂNG LÊN (khuyên dùng GitHub Desktop – đăng một lần là xong)
+Trang web github.com không nhận một lần quá nhiều MB (báo "Commit failed · file is too large"),
+nên Thầy dùng ứng dụng GitHub Desktop (miễn phí) cho gói lớn này:
+1. Tải GitHub Desktop: https://desktop.github.com → cài → đăng nhập tài khoản guangyuhanyu.
+2. File → Clone Repository → chọn repo  guangyuhanyu/hsk  → chọn chỗ lưu trên máy → Clone.
+3. Mở thư mục repo vừa tải về (Repository → Show in Finder).
+   Nếu bên trong đã có file Thầy up dở lúc trước thì cứ để, chép đè lên.
+4. Mở thư mục "hsk" giải nén từ zip này, chọn TẤT CẢ những gì nằm bên trong
+   (index.html, xem.html, danh-sach.js, logo.png, HUONG-DAN.txt, anh, hsk1, hsk2, hsk3, hsk4, pdfjs)
+   → kéo vào thư mục repo → khi Finder hỏi thì chọn "Thay thế".
+   (Chép NỘI DUNG bên trong, không chép nguyên thư mục "hsk" lồng vào.)
+5. Quay lại GitHub Desktop: ô Summary gõ "Đăng tài liệu HSK" → bấm Commit to main → bấm Push origin.
+   Chờ đẩy xong (vài phút tùy mạng).
+6. Trên github.com: repo hsk → Settings → Pages → Branch: main, thư mục / (root) → Save.
+   Chờ 1–2 phút rồi mở https://guangyuhanyu.github.io/hsk/
+
+Nếu vẫn muốn up bằng trang web: mỗi lần chỉ kéo một ít (dưới khoảng 50MB),
+ví dụ 3–4 file PDF một lần; các file HTML nhẹ có thể kéo nhiều hơn.
+
+THÊM BÀI MỚI SAU NÀY
+- Bài PDF: đặt tên theo mẫu  bai16.pdf  rồi bỏ vào thư mục của cấp (vd hsk2/).
+  Mở danh-sach.js, chép 1 dòng có sẵn, sửa số bài, tên bài, tên file. Ví dụ:
+      { n: 16, t: '我们去吃饭吧', pdf: 'hsk2/bai16.pdf' },
+- Thêm cấp HSK 5: tạo thư mục hsk5/ và chép thêm một khối cấp trong danh-sach.js.
+- Bài HTML mới: dán đoạn "GY-TOOLS loader" (có ở cuối mọi file HTML trong hsk3/) vào ngay trước </body>
+  để có thanh công cụ ghi chú.
+- Với GitHub Desktop: bỏ file vào thư mục repo trên máy → Commit → Push là lên web.
+
+CÔNG CỤ GHI CHÚ (máy Thầy đã bật ?gv=1 là tự có, học viên không thấy)
+- Bài PDF mở trong trang xem.html: ghi chú, ô chữ, ✓ ✗, lưu PDF kèm ghi chú (K)
+  → mỗi trang bài ra một trang giấy A4 ngang.
+- Nút ⛶ Trình chiếu (hoặc phím F): mỗi slide vừa trọn màn hình; ← → để chuyển; Esc để thoát.
+- Nút "Tải PDF" để tải file gốc (sạch, không ghi chú).
+
+LƯU Ý
+- Không đổi tên thư mục pdfjs (bộ đọc PDF nằm trong đó) và thư mục anh (ảnh ngọc bội, mây).
+- GitHub giới hạn 100MB mỗi file và khoảng 1GB mỗi trang web; repo hiện khoảng 480MB.

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bài giảng · Guangyu Hanyu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2C3E60; --blue:#50668C; --paper:#F4F2EC; --card:#FCFBF8; --cu:#C86A3E; --seal:#B0281E;
+  --line:#D6D9E0; --ink:#1A243A; --gray:#7E889C; --soft:#EDF1F7; --bl:#A3BBDB;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-title:'Noto Serif SC','Songti SC','SimSun',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:14px 14px 70px;min-height:100vh;
+  background-image:radial-gradient(900px 500px at 100% -5%,#E3EAF4 0%,transparent 60%),radial-gradient(700px 420px at -10% 30%,#EEEDE6 0%,transparent 60%)}
+a{color:inherit}
+/* banner thu gọn – cùng bộ với trang HSK3 3.0 */
+.top{position:relative;overflow:hidden;isolation:isolate;max-width:1120px;margin:0 auto;border-radius:20px;padding:18px 110px 18px 22px;min-height:104px;
+  background:linear-gradient(115deg,#FDFCF9 0%,#F7F8FB 55%,#E9EFF6 100%);box-shadow:0 10px 30px rgba(44,62,96,.12);border:1px solid #D6DCE6}
+.top::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(80,102,140,.45);border-radius:14px;pointer-events:none}
+.top::after{content:"";position:absolute;inset:11px;border:1px solid rgba(200,106,62,.28);border-radius:11px;pointer-events:none}
+.top .d{position:absolute;pointer-events:none;background:center top/contain no-repeat;z-index:-1}
+.top .d.sachet{right:36px;top:8px;width:32px;height:90px;background-image:url(anh/ngoc-boi.webp);transform-origin:50% 0;animation:sw 5s ease-in-out infinite;z-index:2}
+.top .d.cloud{right:62px;top:10px;width:110px;height:95px;background-image:url(anh/may.webp);opacity:.35;animation:dr 12s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes dr{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}
+.top .in{position:relative;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.top img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(150,40,30,.18))}
+.ttl{flex:1 1 260px;min-width:0}
+.ttl small{display:block;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--cu)}
+.ttl b{display:block;font-family:var(--f-title);font-weight:700;font-size:24px;line-height:1.3;color:var(--navy)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:14px;color:var(--navy);background:#fff;border:1.5px solid #CCD6E4;border-radius:99px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 12px rgba(44,62,96,.08)}
+.btn:hover{background:var(--soft);border-color:var(--bl)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.wrap{max-width:1120px;margin:18px auto 0;display:flex;flex-direction:column;gap:16px}
+.page{position:relative;width:100%;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 8px 22px rgba(44,62,96,.12)}
+.page canvas{display:block;width:100%;height:100%;border-radius:10px}
+.page .pn{position:absolute;right:10px;bottom:8px;font:600 12px var(--f-body);color:#A3BBDB;pointer-events:none}
+.page.loading::after{content:"Đang tải trang…";position:absolute;inset:0;display:grid;place-items:center;color:var(--gray);font-size:15px}
+.msg{max-width:640px;margin:60px auto;text-align:center;color:var(--gray)}
+.msg .h{font-family:var(--f-title);font-size:30px;color:var(--cu)}
+.bar{position:fixed;left:0;right:0;top:0;height:3px;z-index:50;pointer-events:none}
+.bar i{display:block;height:100%;width:0;background:var(--cu);transition:width .2s}
+.foot{text-align:center;color:var(--gray);font-size:14px;margin-top:22px}
+.foot b{color:var(--ink);font-size:15px}
+@media (max-width:640px){
+  body{padding:10px 8px 60px}
+  .top{border-radius:16px;padding:14px 56px 14px 16px;min-height:0}
+  .ttl{flex:1 1 0}
+  .top .d.sachet{right:14px;width:28px;height:79px}.top .d.cloud{display:none}
+  .top img{width:40px;height:40px}
+  .ttl b{font-size:19px}
+  .btn{padding:5px 11px;font-size:13.5px}
+  .wrap{gap:10px;margin-top:12px}
+  .page,.page canvas{border-radius:6px}
+}
+
+/* Trình chiếu */
+.btn.pvb{background:var(--navy);border-color:var(--navy);color:#fff}.btn.pvb:hover{background:var(--blue);border-color:var(--blue)}
+html.pv,html.pv body{overflow:hidden!important;height:100%}
+html.pv body{background:#1B2538;padding:0}
+html.pv .top,html.pv .foot,html.pv .bar{display:none!important}
+html.pv .wrap{position:fixed;left:50%;top:0;margin:0;max-width:none;transform-origin:50% 0;z-index:1}
+html.pv .page{box-shadow:none}html.pv .page .pn{display:none}
+.pvnav{display:none;position:fixed;right:18px;bottom:16px;z-index:9500;align-items:center;gap:6px;background:rgba(27,37,56,.82);border:1px solid rgba(163,187,219,.35);border-radius:99px;padding:5px 8px;color:#fff;font:600 14px var(--f-body);opacity:0;transition:opacity .3s}
+html.pv .pvnav{display:flex}html.pv.pvwake .pvnav,.pvnav:hover{opacity:1}
+.pvnav button{border:0;background:transparent;color:#fff;font:700 20px/1 var(--f-body);width:34px;height:34px;border-radius:50%;cursor:pointer}
+.pvnav button:hover{background:rgba(255,255,255,.14)}
+.pvnav span{min-width:52px;text-align:center}
+html.pv #gyBar{z-index:9600}
+/* In / lưu PDF: mỗi trang bài một trang giấy A4 ngang (dùng lớp .pr vì gy-tools tạm tắt @media print của trang) */
+@page{size:A4 landscape;margin:8mm}
+html.pr,html.pr body{background:#fff;padding:0;margin:0;min-height:0!important;height:auto!important}
+html.pr .top,html.pr .foot,html.pr .bar{display:none!important}
+html.pr .wrap{gap:0;margin:0 auto}
+html.pr .page{box-shadow:none;border-radius:0;break-after:page;page-break-after:always;break-inside:avoid}
+html.pr .page.last{break-after:auto;page-break-after:auto}
+html.pr .page canvas{border-radius:0}
+html.pr .page .pn{display:none}
+</style>
+</head>
+<body>
+<div class="bar"><i id="prog"></i></div>
+<header class="top"><i class="d cloud"></i><i class="d sachet"></i><div class="in">
+  <img src="logo.png" alt="Logo Guangyu Hanyu">
+  <div class="ttl"><small id="lv">Guangyu Hanyu</small><b id="tt">Bài giảng</b></div>
+  <nav class="nav">
+    <a class="btn" id="bHome" href="./">☰ Mục lục</a>
+    <a class="btn pvb" id="bPv" href="#" title="Trình chiếu toàn màn hình (F)">⛶ Trình chiếu</a>
+    <a class="btn" id="bPrev" href="#" aria-disabled="true">‹ Bài trước</a>
+    <a class="btn" id="bNext" href="#" aria-disabled="true">Bài sau ›</a>
+    <a class="btn" id="bDl" href="#" download>⤓ Tải PDF</a>
+  </nav>
+</div></header>
+
+<main class="wrap gy-root" id="pages"></main>
+<div class="foot"><b>Guangyu Laoshi</b><br>Zalo 0358 840 411 · guangyuhanyu@gmail.com</div>
+
+<script src="danh-sach.js?v=4"></script>
+<script>
+window.GY_PRINT_W=1040; /* bề rộng in cho khổ A4 ngang */
+addEventListener('beforeprint',function(){document.documentElement.classList.add('pr');});
+addEventListener('afterprint',function(){document.documentElement.classList.remove('pr');});
+</script>
+<script type="module">
+import * as pdfjsLib from './pdfjs/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.mjs', import.meta.url).href;
+
+const $ = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const file = qs.get('f') || '';
+const box = $('#pages');
+
+/* chỉ mở file PDF nằm trong repo này */
+if (!/^[\w\-\/]+\.pdf$/i.test(file) || file.includes('..')) {
+  box.innerHTML = '<div class="msg"><div class="h">找不到课件</div>Không tìm thấy bài. Anh/chị/bạn quay lại mục lục chọn bài nhé.</div>';
+  throw new Error('bad file');
+}
+
+/* tiêu đề + bài trước / bài sau theo danh-sach.js */
+const cats = window.GY_HSK || [];
+const lessonsOf = c => c.lessons || [].concat(...(c.groups || []).map(g => g.lessons));
+let cat = cats.find(c => c.id === qs.get('c')) || cats.find(c => lessonsOf(c).some(l => l.pdf === file));
+const grp = cat && cat.groups ? cat.groups.find(g => g.lessons.some(l => l.pdf === file)) : null;
+const LL = cat ? (grp ? grp.lessons : lessonsOf(cat)) : [];
+let idx = LL.findIndex(l => l.pdf === file);
+if (cat) {
+  const L = LL, l = L[idx];
+  $('#lv').textContent = cat.label + (l && l.n ? ' · Bài ' + l.n : '');
+  if (l) { $('#tt').textContent = l.t; document.title = cat.label + ' · Bài ' + l.n + ' · ' + l.t + ' · Guangyu Hanyu'; }
+  $('#bHome').href = './#' + cat.id;
+  const link = (el, j) => { const x = L[j]; if (x && x.pdf) { el.href = 'xem.html?f=' + encodeURIComponent(x.pdf) + '&c=' + cat.id + '&n=' + x.n; el.removeAttribute('aria-disabled'); } };
+  link($('#bPrev'), idx - 1); link($('#bNext'), idx + 1);
+}
+$('#bDl').href = file;
+
+/* dựng khung đủ kích thước cho mọi trang TRƯỚC khi vẽ → bố cục không xô lệch, ghi chú không trượt */
+const pdf = await pdfjsLib.getDocument({
+  url: file,
+  standardFontDataUrl: './pdfjs/standard_fonts/'
+}).promise.catch(e => {
+  box.innerHTML = '<div class="msg"><div class="h">打不开</div>Không mở được bài (' + (e && e.message || 'lỗi tải') + '). Anh/chị/bạn tải lại trang giúp Thầy nhé.</div>';
+  throw e;
+});
+
+const pages = [];
+for (let i = 1; i <= pdf.numPages; i++) {
+  const p = await pdf.getPage(i);
+  const vp = p.getViewport({ scale: 1 });
+  const d = document.createElement('div');
+  d.className = 'page loading'; d.id = 'trang-' + i;
+  d.style.aspectRatio = vp.width + ' / ' + vp.height;
+  d.innerHTML = '<span class="pn">' + i + ' / ' + pdf.numPages + '</span>';
+  box.appendChild(d);
+  pages.push({ p, vp, d, done: false });
+}
+pages[pages.length - 1].d.classList.add('last');
+
+
+/* ===== Chuyển trang & TRÌNH CHIẾU toàn màn hình =====
+   ← → / PageUp PageDown / Space: trang trước–sau · F hoặc nút ⛶: trình chiếu · Esc: thoát.
+   Trình chiếu chỉ phóng to bằng transform (không đổi bố cục) nên ghi chú của gy-tools vẫn đúng chỗ. */
+const html = document.documentElement;
+let pv = false, cur = 0, idleT = 0;
+const nav = document.createElement('div');
+nav.className = 'pvnav';
+nav.innerHTML = '<button type="button" data-d="-1" title="Trang trước (←)">‹</button><span id="pvN"></span><button type="button" data-d="1" title="Trang sau (→)">›</button><button type="button" data-x="1" title="Thoát trình chiếu (Esc)">✕</button>';
+document.body.appendChild(nav);
+function curPage() {
+  if (pv) return cur;
+  let best = 0, bd = 1e9;
+  pages.forEach((o, i) => { const t = Math.abs(o.d.getBoundingClientRect().top - 12); if (t < bd) { bd = t; best = i; } });
+  return best;
+}
+function layoutPv() {
+  if (!pv) return;
+  const pg = pages[cur].d, top = pg.offsetTop, h = pg.offsetHeight, w = box.offsetWidth;
+  const s = Math.min(innerWidth / w, innerHeight / h);
+  const ty = (innerHeight - h * s) / 2 - top * s;
+  box.style.transform = 'translate(-50%,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+  box.style.clipPath = 'inset(' + top + 'px -3000px ' + Math.max(0, box.offsetHeight - top - h) + 'px -3000px)';
+  $('#pvN').textContent = (cur + 1) + ' / ' + pages.length;
+}
+function wake() { html.classList.add('pvwake'); clearTimeout(idleT); idleT = setTimeout(() => html.classList.remove('pvwake'), 2500); }
+function enterPv() {
+  if (pv) return;
+  cur = curPage();
+  box.style.width = box.offsetWidth + 'px';           /* giữ nguyên bề rộng bố cục */
+  pv = true; html.classList.add('pv');
+  const f = html.requestFullscreen || html.webkitRequestFullscreen;
+  if (f) { try { const r = f.call(html); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+  layoutPv(); wake();
+}
+function exitPv(keepFs) {
+  if (!pv) return;
+  pv = false; html.classList.remove('pv', 'pvwake');
+  box.style.transform = ''; box.style.clipPath = ''; box.style.width = '';
+  if (!keepFs && (document.fullscreenElement || document.webkitFullscreenElement)) {
+    try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+  }
+  pages[cur].d.scrollIntoView({ block: 'start' });
+}
+function step(d) {
+  if (pv) { cur = Math.max(0, Math.min(pages.length - 1, cur + d)); layoutPv(); wake(); return; }
+  const j = Math.max(0, Math.min(pages.length - 1, curPage() + d));
+  pages[j].d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+nav.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x) exitPv(); else step(+b.dataset.d);
+});
+$('#bPv').addEventListener('click', e => { e.preventDefault(); enterPv(); });
+addEventListener('resize', layoutPv);
+addEventListener('mousemove', () => { if (pv) wake(); });
+const onFs = () => { if (pv && !(document.fullscreenElement || document.webkitFullscreenElement)) exitPv(true); else layoutPv(); };
+document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
+addEventListener('beforeprint', () => exitPv(true));
+/* bắt phím trước gy-tools (đăng ký trước nên chạy trước) */
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  const k = e.key; let done = true;
+  if (k === 'ArrowRight' || k === 'PageDown' || (pv && (k === ' ' || k === 'ArrowDown'))) step(1);
+  else if (k === 'ArrowLeft' || k === 'PageUp' || (pv && k === 'ArrowUp')) step(-1);
+  else if (k === 'f' || k === 'F') { pv ? exitPv() : enterPv(); }
+  else if (k === 'Escape' && pv && !html.classList.contains('gyAct')) exitPv();
+  else if (pv && k === 'Home') { cur = 0; layoutPv(); }
+  else if (pv && k === 'End') { cur = pages.length - 1; layoutPv(); }
+  else done = false;
+  if (done) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+
+if (window.gyLoadTools) window.gyLoadTools();
+
+/* vẽ nét (độ phân giải theo bề rộng thật × mật độ điểm ảnh, tối thiểu 2× để in/lưu PDF vẫn sắc) */
+async function draw(o) {
+  if (o.done) return; o.done = true;
+  const w = o.d.clientWidth || 1000;
+  const k = Math.min(4, Math.max(2, window.devicePixelRatio || 1) * w / o.vp.width);
+  const vp = o.p.getViewport({ scale: k });
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+  await o.p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+  o.d.insertBefore(cv, o.d.firstChild); o.d.classList.remove('loading');
+}
+const prog = $('#prog');
+let n = 0;
+for (const o of pages) {        /* vẽ lần lượt hết các trang để bấm K (lưu PDF) là có đủ */
+  await draw(o); n++;
+  prog.style.width = (n / pages.length * 100) + '%';
+}
+setTimeout(() => prog.parentNode.remove(), 400);
+
+</script>
+
+<!-- GY-TOOLS loader v1 · công cụ giáo viên dùng chung (chỉ tải trên máy đã bật ?gv=1).
+     Trang xem PDF: chỉ nạp sau khi đã dựng đủ khung các trang (gọi từ đoạn mã phía trên). -->
+<script>window.gyLoadTools=function(){if(window.__gyL)return;window.__gyL=1;try{var q=location.search.match(/[?&]gv=([01])/);if(q)localStorage.setItem('gy-teacher',q[1]);if(localStorage.getItem('gy-teacher')!=='1')return;}catch(e){return;}var s=document.createElement('script');s.src=(window.GY_TOOLS_URL||'https://guangyuhanyu.github.io/gy-tools.js')+'?t='+Math.floor(Date.now()/6e5);(document.head||document.documentElement).appendChild(s);};</script>
+</body>
+</html>
