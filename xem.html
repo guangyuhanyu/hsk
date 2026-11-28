@@ -142,7 +142,8 @@ $('#bDl').href = file;
 /* dựng khung đủ kích thước cho mọi trang TRƯỚC khi vẽ → bố cục không xô lệch, ghi chú không trượt */
 const pdf = await pdfjsLib.getDocument({
   url: file,
-  standardFontDataUrl: './pdfjs/standard_fonts/'
+  cMapUrl: new URL('./pdfjs/cmaps/', location.href).href, cMapPacked: true,
+  standardFontDataUrl: new URL('./pdfjs/standard_fonts/', location.href).href
 }).promise.catch(e => {
   box.innerHTML = '<div class="msg"><div class="h">打不开</div>Không mở được bài (' + (e && e.message || 'lỗi tải') + '). Anh/chị/bạn tải lại trang giúp Thầy nhé.</div>';
   throw e;

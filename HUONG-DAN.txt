@@ -7,7 +7,7 @@ HƯỚNG DẪN REPO "hsk" · HSK 2.0 · Guangyu Hanyu
   - Trang chủ không có nút dẫn vào đây; Thầy gửi link qua Zalo / tin ghim.
 
 Thư mục này đã gộp ĐẦY ĐỦ, bản mới nhất (HSK 1, 2, 3, 4 + ôn tập + bộ đọc PDF).
-Tổng khoảng 480MB, 160 file. Không file nào quá 25MB.
+Các file PDF đã được làm nhẹ (cắt font chỉ giữ chữ có trong bài, nội dung y hệt bản gốc).
 
 CÁCH ĐĂNG LÊN (khuyên dùng GitHub Desktop – đăng một lần là xong)
 Trang web github.com không nhận một lần quá nhiều MB (báo "Commit failed · file is too large"),
@@ -45,4 +45,4 @@ CÔNG CỤ GHI CHÚ (máy Thầy đã bật ?gv=1 là tự có, học viên khô
 
 LƯU Ý
 - Không đổi tên thư mục pdfjs (bộ đọc PDF nằm trong đó) và thư mục anh (ảnh ngọc bội, mây).
-- GitHub giới hạn 100MB mỗi file và khoảng 1GB mỗi trang web; repo hiện khoảng 480MB.
+- GitHub giới hạn 100MB mỗi file và khoảng 1GB mỗi trang web.
