@@ -165,10 +165,15 @@ pages[pages.length - 1].d.classList.add('last');
 
 
 /* ===== Chuyển trang & TRÌNH CHIẾU toàn màn hình =====
-   ← → / PageUp PageDown / Space: trang trước–sau · F hoặc nút ⛶: trình chiếu · Esc: thoát.
+   ← → / PageUp PageDown / Space: trang trước–sau · F hoặc nút ⛶: trình chiếu · Esc 2 lần liền: thoát.
    Trình chiếu chỉ phóng to bằng transform (không đổi bố cục) nên ghi chú của gy-tools vẫn đúng chỗ. */
 const html = document.documentElement;
-let pv = false, cur = 0, idleT = 0;
+let pv = false, cur = 0, idleT = 0, escT = 0;
+function escHint() {
+  let h = document.getElementById('escHint');
+  if (!h) { h = document.createElement('div'); h.id = 'escHint'; h.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:rgba(44,62,96,.92);color:#fff;font:600 14px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 14px;border-radius:10px;pointer-events:none'; h.textContent = 'Bấm Esc lần nữa để thoát trình chiếu'; document.body.appendChild(h); }
+  h.style.display = 'block'; clearTimeout(escHint.t); escHint.t = setTimeout(() => { h.style.display = 'none'; }, 1200);
+}
 const nav = document.createElement('div');
 nav.className = 'pvnav';
 nav.innerHTML = '<button type="button" data-d="-1" title="Trang trước (←)">‹</button><span id="pvN"></span><button type="button" data-d="1" title="Trang sau (→)">›</button><button type="button" data-x="1" title="Thoát trình chiếu (Esc)">✕</button>';
@@ -231,7 +236,10 @@ addEventListener('keydown', e => {
   if (k === 'ArrowRight' || k === 'PageDown' || (pv && (k === ' ' || k === 'ArrowDown'))) step(1);
   else if (k === 'ArrowLeft' || k === 'PageUp' || (pv && k === 'ArrowUp')) step(-1);
   else if (k === 'f' || k === 'F') { pv ? exitPv() : enterPv(); }
-  else if (k === 'Escape' && pv && !html.classList.contains('gyAct')) exitPv();
+  else if (k === 'Escape' && pv && !html.classList.contains('gyAct') && !html.classList.contains('gyLzOn')) {
+    /* Esc dùng để xong ô chữ / về con trỏ, nên thoát trình chiếu phải bấm Esc 2 lần liền */
+    if (Date.now() - escT < 900) { escT = 0; exitPv(); } else { escT = Date.now(); escHint(); }
+  }
   else if (pv && k === 'Home') { cur = 0; layoutPv(); }
   else if (pv && k === 'End') { cur = pages.length - 1; layoutPv(); }
   else done = false;
