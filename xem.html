@@ -200,8 +200,7 @@ function enterPv() {
   cur = curPage();
   box.style.width = box.offsetWidth + 'px';           /* giữ nguyên bề rộng bố cục */
   pv = true; html.classList.add('pv');
-  const f = html.requestFullscreen || html.webkitRequestFullscreen;
-  if (f) { try { const r = f.call(html); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+  /* không dùng toàn màn hình kiểu trình duyệt vì Safari luôn thoát khi bấm Esc – Thầy bấm ⌃⌘F để Safari toàn màn hình */
   layoutPv(); wake();
 }
 function exitPv(keepFs) {
