@@ -10,7 +10,7 @@ window.GY_HSK = [
   {
     id: 'hsk1', label: 'HSK 1', hz: '一级',
     sub: 'Giáo trình chuẩn HSK 1 · 15 bài',
-    lessons: [
+    groups: [ { id: 'baihoc', label: 'Bài học', lessons: [
       { n: 1,  t: '你好',                 pdf: 'hsk1/bai01.pdf' },
       { n: 2,  t: '谢谢你',               pdf: 'hsk1/bai02.pdf' },
       { n: 3,  t: '你叫什么名字？',       pdf: 'hsk1/bai03.pdf' },
@@ -26,6 +26,11 @@ window.GY_HSK = [
       { n: 13, t: '他在学做中国菜呢',     pdf: 'hsk1/bai13.pdf' },
       { n: 14, t: '他买了不少衣服',       pdf: 'hsk1/bai14.pdf' },
       { n: 15, t: '我是坐飞机来的',       pdf: 'hsk1/bai15.pdf' }
+    ] },
+      { id: 'ontap', label: 'Ôn tập', lessons: [
+        { t: '总复习',   v: 'Ôn tập tổng hợp · thiếu nhi', href: 'hsk1/on-tap-tong-hop-thieu-nhi.html' },
+        { t: '水平测试', v: 'Kiểm tra HSK 1 · thiếu nhi',  href: 'hsk1/kiem-tra-thieu-nhi.html' }
+      ] }
     ]
   },
   {

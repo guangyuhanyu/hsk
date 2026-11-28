@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Bài giảng · Guangyu Hanyu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
@@ -101,7 +102,7 @@ html.pr .page .pn{display:none}
 <main class="wrap gy-root" id="pages"></main>
 <div class="foot"><b>Guangyu Laoshi</b><br>Zalo 0358 840 411 · guangyuhanyu@gmail.com</div>
 
-<script src="danh-sach.js?v=4"></script>
+<script src="danh-sach.js?v=5"></script>
 <script>
 window.GY_PRINT_W=1040; /* bề rộng in cho khổ A4 ngang */
 addEventListener('beforeprint',function(){document.documentElement.classList.add('pr');});
@@ -186,6 +187,7 @@ function layoutPv() {
   box.style.transform = 'translate(-50%,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
   box.style.clipPath = 'inset(' + top + 'px -3000px ' + Math.max(0, box.offsetHeight - top - h) + 'px -3000px)';
   $('#pvN').textContent = (cur + 1) + ' / ' + pages.length;
+  sharpenAround();
 }
 function wake() { html.classList.add('pvwake'); clearTimeout(idleT); idleT = setTimeout(() => html.classList.remove('pvwake'), 2500); }
 function enterPv() {
@@ -248,6 +250,26 @@ async function draw(o) {
   cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
   await o.p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
   o.d.insertBefore(cv, o.d.firstChild); o.d.classList.remove('loading');
+  o.cv = cv; o.rw = cv.width;
+}
+/* trình chiếu: vẽ lại trang đang chiếu theo đúng độ phân giải màn hình để chữ không bị mờ */
+const SHARP = new Set();
+async function sharpen(o) {
+  if (!o || !o.cv || SHARP.has(o)) return;
+  const need = Math.min(4096, Math.round(o.d.getBoundingClientRect().width * (window.devicePixelRatio || 1)));
+  if (need <= o.rw * 1.08) return;
+  SHARP.add(o);
+  try {
+    const vp = o.p.getViewport({ scale: need / o.vp.width });
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    await o.p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    o.d.replaceChild(cv, o.cv); o.cv = cv; o.rw = cv.width;
+  } catch (e) {} finally { SHARP.delete(o); }
+}
+function sharpenAround() {
+  if (!pv) return;
+  [cur, cur + 1, cur - 1].forEach((i, k) => { if (pages[i]) setTimeout(() => sharpen(pages[i]), k * 120); });
 }
 const prog = $('#prog');
 let n = 0;
