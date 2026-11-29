@@ -1,0 +1,63 @@
+/* =========================================================
+   BANNER VÀNG · PHƯỢNG HOÀNG · LẦU GÁC — dùng chung cho các bài trong repo hsk
+   .gyp.gyp-s : thanh gọn cho bài học   ·   .gyp.gyp-l : banner có tiêu đề cho bài ôn tập
+   Ảnh nằm trong thư mục anh/ (đường dẫn tính theo file CSS này)
+   ========================================================= */
+.gyp{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;box-sizing:border-box;
+  border-radius:20px;margin:0 0 14px;color:#5A2A12;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:radial-gradient(120% 90% at 85% 0%,#FFF4D8 0%,rgba(255,244,216,0) 55%),linear-gradient(160deg,#F9E9C4 0%,#F3DBA6 50%,#ECCB8D 100%);
+  box-shadow:0 8px 24px rgba(150,95,30,.16);border:1px solid #E5C98E;text-align:left}
+.gyp *{box-sizing:border-box}
+.gyp::before{content:"";position:absolute;inset:6px;border:1.5px solid rgba(176,110,40,.42);border-radius:15px;pointer-events:none;z-index:6}
+.gyp::after{content:"";position:absolute;inset:10px;border:1px solid rgba(200,67,42,.22);border-radius:12px;pointer-events:none;z-index:6}
+.gyp-nha{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:640/580;z-index:1;pointer-events:none;
+  background:url(anh/nha.webp) center bottom/cover no-repeat;mix-blend-mode:multiply;opacity:.9;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%),linear-gradient(180deg,transparent 0%,#000 25%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 35%),linear-gradient(180deg,transparent 0%,#000 25%);mask-composite:intersect}
+.gyp-sun{position:absolute;right:30%;top:14%;width:clamp(26px,5cqw,56px);aspect-ratio:1;border-radius:50%;z-index:1;
+  background:radial-gradient(circle at 45% 40%,#F59A84 0%,#E9705A 60%,#E0614D 100%);opacity:.8;box-shadow:0 0 30px 8px rgba(240,140,110,.2)}
+.gyp-land{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:2;pointer-events:none}
+.gyp-hoa{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(150,80,30,.15))}
+.gyp-hoa.l{left:-12px;bottom:-14px;width:clamp(70px,12cqw,140px);transform:rotate(-8deg)}
+.gyp-hoa.r{right:-10px;bottom:-16px;width:clamp(64px,11cqw,130px);transform:scaleX(-1) rotate(-6deg)}
+/* phượng lướt từ phải sang trái */
+.gyp-fly{position:absolute;left:0;top:0;z-index:4;pointer-events:none;width:578px;height:279px;transform-origin:0 0;animation:gypFly 26s linear infinite}
+.gyp-bird{position:absolute;inset:0;background:url(anh/phuong.webp) 0 0/578px 279px no-repeat;transform-origin:30% 50%;animation:gypBob 3.2s ease-in-out infinite}
+@keyframes gypFly{
+ 0%{transform:translate(calc(100cqw + 20px),var(--y0,10px)) scale(var(--s,.5)) rotate(4deg)}
+ 25%{transform:translate(62cqw,var(--y1,-8px)) scale(var(--s,.5)) rotate(-2deg)}
+ 50%{transform:translate(36cqw,var(--y0,10px)) scale(var(--s,.5)) rotate(3deg)}
+ 75%{transform:translate(10cqw,var(--y1,-8px)) scale(var(--s,.5)) rotate(-3deg)}
+ 100%{transform:translate(-320px,var(--y0,10px)) scale(var(--s,.5)) rotate(2deg)}}
+@keyframes gypBob{0%,100%{transform:translateY(6px) rotate(-1.5deg) scale(1,.97)}50%{transform:translateY(-7px) rotate(1.5deg) scale(1,1.03)}}
+/* chữ */
+.gyp-in{position:relative;z-index:5;display:flex;flex-direction:column;justify-content:center}
+.gyp-brand{display:flex;align-items:center;gap:12px}
+.gyp-brand img{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 5px rgba(150,40,30,.25))}
+.gyp-brand b{display:block;font-family:'Noto Serif SC','Lora',Georgia,serif;font-weight:700;font-size:18px;line-height:1.2;color:#5A2A12}
+.gyp-brand span{display:block;font-size:13.5px;color:#8A5A2E;line-height:1.3}
+.gyp-k{font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;font-size:16px;color:#8A4B1F;margin-top:10px;letter-spacing:.05em}
+.gyp h1.gyp-t{margin:2px 0 0!important;padding:0!important;border:0!important;background:none!important;font-family:'Noto Serif SC','Songti SC',serif!important;font-weight:900!important;
+  font-size:clamp(26px,4.6cqw,44px)!important;line-height:1.15!important;color:#B5361E!important;text-align:left!important;letter-spacing:.03em;text-shadow:0 2px 0 rgba(255,240,210,.8),0 6px 18px rgba(181,54,30,.16)}
+.gyp-sub{margin:4px 0 0;font-size:15px;color:#7A4A22;font-weight:600}
+.gyp-tl{margin:8px 0 0;font-family:'Noto Serif SC','Lora',serif;font-weight:700;font-size:15px;color:#7A4A22}
+/* thanh gọn (bài học) */
+.gyp.gyp-s{min-height:78px;padding:14px 22px}
+.gyp.gyp-s .gyp-fly{--s:.22;--y0:6px;--y1:-6px;animation-duration:20s}
+.gyp.gyp-s .gyp-in{min-height:50px;max-width:68%}
+.gyp.gyp-s .gyp-land{height:55%}
+/* banner có tiêu đề (ôn tập) */
+.gyp.gyp-l{min-height:210px;padding:22px 28px 30px}
+.gyp.gyp-l .gyp-fly{--s:.42;--y0:8px;--y1:-10px}
+.gyp.gyp-l .gyp-in{max-width:64%}
+@container (max-width:620px){
+  .gyp-nha{opacity:.5;height:80%}
+  .gyp.gyp-s .gyp-in,.gyp.gyp-l .gyp-in{max-width:100%}
+  .gyp.gyp-l{min-height:180px;padding:18px 18px 26px}
+  .gyp.gyp-l .gyp-fly{--s:.3}
+  .gyp.gyp-s .gyp-fly{--s:.18}
+  .gyp-brand img{width:38px;height:38px}.gyp-brand b{font-size:16px}.gyp-brand span{font-size:12px}
+  .gyp-hoa.r{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gyp *{animation:none!important}.gyp-fly{transform:translate(55cqw,4px) scale(var(--s,.4))}}
+@media print{.gyp{box-shadow:none}.gyp-fly{display:none}}
