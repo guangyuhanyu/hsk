@@ -226,7 +226,160 @@ addEventListener('resize', layoutPv);
 addEventListener('mousemove', () => { if (pv) wake(); });
 const onFs = () => { if (pv && !(document.fullscreenElement || document.webkitFullscreenElement)) exitPv(true); else layoutPv(); };
 document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
-addEventListener('beforeprint', () => exitPv(true));
+
+/* ===== Phím K: lưu PDF giữ nguyên trang gốc + phủ đúng vị trí nét vẽ / chữ gõ của gy-tools =====
+   Không dùng hộp in của Safari (Safari dàn lại trang khi in nên ghi chú bị lệch). */
+let exporting = false;
+function gyToast(msg, ms) {
+  let h = document.getElementById('gyExpT');
+  if (!h) { h = document.createElement('div'); h.id = 'gyExpT'; h.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483001;background:rgba(44,62,96,.94);color:#fff;font:600 14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 16px;border-radius:12px;pointer-events:none;max-width:90vw;text-align:center'; document.body.appendChild(h); }
+  h.textContent = msg; h.style.display = 'block'; clearTimeout(gyToast.t); if (ms) gyToast.t = setTimeout(() => { h.style.display = 'none'; }, ms);
+}
+function loadPdfLib() {
+  if (window.PDFLib) return Promise.resolve(window.PDFLib);
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.onload = () => res(window.PDFLib); s.onerror = () => rej(new Error('Không tải được thư viện PDF')); document.head.appendChild(s); });
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function drawOverlay(pg, K) {
+  const pr = pg.d.getBoundingClientRect();
+  const W = Math.round(pr.width * K), H = Math.round(pr.height * K), f = W / pr.width;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'); let any = false;
+  /* nét vẽ, dạ quang, dấu ✓ ✗ */
+  document.querySelectorAll('.gyInkL svg path').forEach(p => {
+    const d = p.getAttribute('d'); if (!d) return;
+    const r = p.getBoundingClientRect(), sw = +(p.getAttribute('stroke-width') || 2);
+    if (r.right < pr.left - sw || r.left > pr.right + sw || r.bottom < pr.top - sw || r.top > pr.bottom + sw) return;
+    const m = p.getScreenCTM(); if (!m) return;
+    c.save();
+    c.setTransform(f * m.a, f * m.b, f * m.c, f * m.d, f * (m.e - pr.left), f * (m.f - pr.top));
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = sw;
+    c.strokeStyle = p.getAttribute('stroke') || '#000';
+    const op = p.getAttribute('stroke-opacity'); c.globalAlpha = op == null ? 1 : +op;
+    c.stroke(new Path2D(d)); c.restore(); any = true;
+  });
+  /* chữ gõ (kèm pinyin) – vẽ từng chữ đúng chỗ đang hiện trên màn hình */
+  document.querySelectorAll('.gyNote').forEach(w => {
+    const wr = w.getBoundingClientRect();
+    if (wr.right < pr.left || wr.left > pr.right || wr.bottom < pr.top || wr.top > pr.bottom) return;
+    const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = tw.nextNode())) {
+      const el = n.parentElement; if (!el || el.closest('.gyNh')) continue;
+      const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      let hide = false; for (let a = el; a && a !== w; a = a.parentElement) { if (getComputedStyle(a).display === 'none') { hide = true; break; } } if (hide) continue;
+      const txt = n.textContent, rg = document.createRange();
+      c.save(); c.setTransform(f, 0, 0, f, 0, 0);
+      c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      c.fillStyle = cs.color; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const chars = [...txt]; let off = 0;
+      for (const ch of chars) {
+        rg.setStart(n, off); rg.setEnd(n, off + ch.length); off += ch.length;
+        if (!ch.trim()) continue;
+        const rr = rg.getClientRects()[0]; if (!rr || !rr.width) continue;
+        c.fillText(ch, rr.left + rr.width / 2 - pr.left, rr.top + rr.height / 2 - pr.top); any = true;
+      }
+      c.restore();
+    }
+  });
+  return any ? cv : null;
+}
+function pageHasInk(pg) {
+  const pr = pg.d.getBoundingClientRect(), hit = r => r.width + r.height > 0 && !(r.right < pr.left || r.left > pr.right || r.bottom < pr.top || r.top > pr.bottom);
+  for (const p of document.querySelectorAll('.gyInkL svg path')) if (p.getAttribute('d') && hit(p.getBoundingClientRect())) return true;
+  for (const w of document.querySelectorAll('.gyNote')) if (hit(w.getBoundingClientRect())) return true;
+  return false;
+}
+function parsePages(s, n) {
+  const out = new Set();
+  for (const part of String(s).replace(/[，、;；]/g, ',').split(',')) {
+    const m = part.trim().match(/^(\d+)\s*(?:[-–~đến]+\s*(\d+))?$/); if (!part.trim()) continue; if (!m) return null;
+    let a = +m[1], b = m[2] ? +m[2] : a; if (a > b) [a, b] = [b, a];
+    if (a < 1 || b > n) return null; for (let i = a; i <= b; i++) out.add(i - 1);
+  }
+  return out.size ? [...out].sort((a, b) => a - b) : null;
+}
+function shortList(ix) { /* [1,2,3,6] → "2–4, 7" */
+  const r = []; for (let i = 0; i < ix.length; i++) { let j = i; while (j + 1 < ix.length && ix[j + 1] === ix[j] + 1) j++; r.push(j > i ? (ix[i] + 1) + '–' + (ix[j] + 1) : '' + (ix[i] + 1)); i = j; } return r.join(', ');
+}
+let dlg = null;
+window.GY_EXPORT = function () {
+  if (exporting || dlg) return;
+  const N = pages.length, curI = pv ? cur : curPage(), inked = pages.map((p, i) => pageHasInk(p) ? i : -1).filter(i => i >= 0);
+  dlg = document.createElement('div');
+  dlg.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,28,44,.45);display:grid;place-items:center;font-family:var(--f-body),"Be Vietnam Pro",system-ui,sans-serif';
+  const opt = (v, label, sub, dis) => '<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:' + (dis ? 'default' : 'pointer') + ';opacity:' + (dis ? .45 : 1) + '"><input type="radio" name="gyR" value="' + v + '"' + (dis ? ' disabled' : '') + ' style="margin-top:4px;accent-color:#CF3D2F"><span><b style="font-size:15px;color:#2C3E60">' + label + '</b>' + (sub ? '<br><small style="color:#6B7A90">' + sub + '</small>' : '') + '</span></label>';
+  dlg.innerHTML = '<div style="background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:18px 18px 14px;width:min(420px,92vw)">'
+    + '<div style="font:700 19px/1.3 var(--f-title),Lora,serif;color:#2C3E60;margin:0 4px 8px">Lưu PDF kèm ghi chú</div>'
+    + opt('cur', 'Trang đang xem', 'Trang ' + (curI + 1), false)
+    + opt('ink', 'Các trang có ghi chú', inked.length ? inked.length + ' trang: ' + shortList(inked) : 'Chưa có trang nào có ghi chú', !inked.length)
+    + opt('all', 'Tất cả ' + N + ' trang', '', false)
+    + opt('pick', 'Chọn trang', '<input id="gyPick" placeholder="vd: 2-5, 8" style="margin-top:6px;width:200px;font:15px var(--f-body),system-ui;padding:6px 10px;border:1.5px solid #CCD6E4;border-radius:8px;outline:none"> <span id="gyPickErr" style="color:#CF3D2F"></span>', false)
+    + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" data-x="0" style="font:600 14px var(--f-body),system-ui;padding:8px 16px;border-radius:99px;border:1.5px solid #CCD6E4;background:#fff;color:#2C3E60;cursor:pointer">Huỷ</button><button type="button" data-x="1" style="font:700 14px var(--f-body),system-ui;padding:8px 18px;border-radius:99px;border:0;background:#CF3D2F;color:#fff;cursor:pointer">Lưu PDF</button></div>'
+    + '<div style="font-size:12px;color:#8A97AA;margin:8px 4px 0">Enter: lưu · Esc: huỷ</div></div>';
+  document.body.appendChild(dlg);
+  const pick = dlg.querySelector('#gyPick'), err = dlg.querySelector('#gyPickErr');
+  const setR = v => { const r = dlg.querySelector('input[value="' + v + '"]'); if (r) r.checked = true; };
+  setR(inked.length ? 'ink' : 'cur');
+  pick.addEventListener('focus', () => setR('pick')); pick.addEventListener('input', () => { setR('pick'); err.textContent = ''; });
+  const close = () => { if (dlg) { dlg.remove(); dlg = null; } };
+  const go = () => {
+    const v = (dlg.querySelector('input[name="gyR"]:checked') || {}).value; let ix, tag;
+    if (v === 'cur') { ix = [curI]; tag = 'trang ' + (curI + 1); }
+    else if (v === 'ink') { ix = inked; tag = 'ghi chú'; }
+    else if (v === 'all') { ix = pages.map((_, i) => i); tag = 'ghi chú'; }
+    else { ix = parsePages(pick.value, N); if (!ix) { err.textContent = 'Số trang từ 1 đến ' + N; pick.focus(); return; } tag = 'trang ' + shortList(ix); }
+    close(); exportPages(ix, tag);
+  };
+  dlg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.dataset.x === '1' ? go() : close(); } else if (e.target === dlg) close(); });
+  dlg.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); go(); } else if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  setTimeout(() => { const r = dlg && dlg.querySelector('input[name="gyR"]:checked'); if (r) r.focus(); }, 30);
+};
+async function exportPages(ix, tag) {
+  if (exporting) return; exporting = true;
+  const wasPv = pv, c0 = cur;
+  try {
+    gyToast('Đang tạo PDF kèm ghi chú…');
+    if (pv) exitPv(true);
+    await sleep(120);
+    try { await document.fonts.ready; } catch (e) {}
+    const lib = await loadPdfLib();
+    const bytes = await (await fetch(file)).arrayBuffer();
+    const src = await lib.PDFDocument.load(bytes, { ignoreEncryption: true });
+    const doc = await lib.PDFDocument.create();
+    const cp = await doc.copyPages(src, ix); cp.forEach(p => doc.addPage(p));
+    const dp = doc.getPages();
+    for (let k = 0; k < ix.length; k++) {
+      const i = ix[k];
+      gyToast('Đang tạo PDF kèm ghi chú… ' + (k + 1) + ' / ' + ix.length);
+      const ov = drawOverlay(pages[i], 3);
+      if (!ov) continue;
+      const blob = await new Promise(r => ov.toBlob(r, 'image/png'));
+      const png = await doc.embedPng(await blob.arrayBuffer());
+      const pgx = dp[k], cb = pgx.getCropBox ? pgx.getCropBox() : { x: 0, y: 0, ...pgx.getSize() };
+      pgx.drawImage(png, { x: cb.x, y: cb.y, width: cb.width, height: cb.height });
+      await sleep(0);
+    }
+    const out = await doc.save();
+    try { const t0 = src.getTitle && src.getTitle(); doc.setTitle(document.title); } catch (e) {}
+    const name = (document.title.replace(/\s*·\s*Guangyu Hanyu$/, '') || 'bai-giang').replace(/[\\/:*?"<>|]+/g, '-') + ' (' + tag + ').pdf';
+    const url = URL.createObjectURL(new Blob([out], { type: 'application/pdf' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    gyToast('Đã lưu “' + name + '” vào thư mục Tải về', 4000);
+  } catch (e) {
+    gyToast('Không tạo được PDF: ' + (e && e.message || e), 5000);
+  } finally {
+    exporting = false;
+    if (wasPv) { enterPv(); cur = c0; layoutPv(); }
+  }
+}
+
+/* gy-tools gọi 'gy-preprint' trước khi đo bố cục để in (phím K) → thoát trình chiếu trước, in xong quay lại */
+let pvBeforePrint = false;
+addEventListener('gy-preprint', () => { if (pv) { pvBeforePrint = true; exitPv(true); } });
+addEventListener('gy-postprint', () => { if (pvBeforePrint) { pvBeforePrint = false; setTimeout(() => { const c = cur; enterPv(); cur = c; layoutPv(); }, 60); } });
+addEventListener('beforeprint', () => { if (pv) { pvBeforePrint = true; exitPv(true); } });
 /* bắt phím trước gy-tools (đăng ký trước nên chạy trước) */
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
