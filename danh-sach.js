@@ -57,7 +57,8 @@ window.GY_HSK = [
         { t: '复习 1–5',   v: 'Ôn tập bài 1–5',          href: 'hsk2/on-tap-bai01-05.html' },
         { t: '复习 6–10',  v: 'Ôn tập bài 6–10',         href: 'hsk2/on-tap-bai06-10.html' },
         { t: '复习 11–15', v: 'Ôn tập bài 11–15',        href: 'hsk2/on-tap-bai11-15.html' },
-        { t: '综合复习',   v: 'Ôn tập tổng hợp bài 1–15', href: 'hsk2/on-tap-tong-hop-bai01-15.html' }
+        { t: '综合复习',   v: 'Ôn tập tổng hợp bài 1–15', href: 'hsk2/on-tap-tong-hop-bai01-15.html' },
+        { t: '衔接课',     v: 'Bài bổ sung', href: 'hsk2/bai-bo-sung.html' }
       ] }
     ]
   },
@@ -85,7 +86,8 @@ window.GY_HSK = [
       { t: '复习 6–10',  v: 'Ôn tập bài 6–10',         href: 'hsk3/on-tap-bai06-10.html' },
       { t: '复习 11–15', v: 'Ôn tập bài 11–15',        href: 'hsk3/on-tap-bai11-15.html' },
       { t: '复习 16–20', v: 'Ôn tập bài 16–20',        href: 'hsk3/on-tap-bai16-20.html' },
-      { t: '综合复习',   v: 'Ôn tập tổng hợp bài 1–20', href: 'hsk3/on-tap-tong-hop-bai01-20.html' }
+      { t: '综合复习',   v: 'Ôn tập tổng hợp bài 1–20', href: 'hsk3/on-tap-tong-hop-bai01-20.html' },
+      { t: '衔接课',     v: 'Bài bổ sung', href: 'hsk3/bai-bo-sung.html' }
     ] }
     ]
   },
@@ -109,7 +111,8 @@ window.GY_HSK = [
         { t: '复习 6–10',  v: 'Ôn tập bài 6–10',         href: 'hsk4/on-tap-bai06-10.html' },
         { t: '复习 11–15', v: 'Ôn tập bài 11–15',        href: 'hsk4/on-tap-bai11-15.html' },
         { t: '复习 16–20', v: 'Ôn tập bài 16–20',        href: 'hsk4/on-tap-bai16-20.html' },
-        { t: '综合复习',   v: 'Ôn tập tổng hợp bài 1–20', href: 'hsk4/on-tap-tong-hop-bai01-20.html' }
+        { t: '综合复习',   v: 'Ôn tập tổng hợp bài 1–20', href: 'hsk4/on-tap-tong-hop-bai01-20.html' },
+        { t: '衔接课',     v: 'Bài bổ sung', href: 'hsk4/bai-bo-sung.html' }
       ] }
     ]
   }
