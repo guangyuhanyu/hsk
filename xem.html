@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#2C3E60; --blue:#50668C; --paper:#FBF4E6; --card:#FCFBF8; --cu:#C86A3E; --seal:#B0281E;
+  --navy:#2C3E60; --blue:#50668C; --paper:#F4F2EC; --card:#FCFBF8; --cu:#C86A3E; --seal:#B0281E;
   --line:#D6D9E0; --ink:#1A243A; --gray:#7E889C; --soft:#EDF1F7; --bl:#A3BBDB;
   --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-title:'Noto Serif SC','Songti SC','SimSun',serif;
@@ -17,21 +17,26 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:14px 14px 70px;min-height:100vh;
-  background-image:radial-gradient(900px 500px at 100% -5%,#FBEBC8 0%,transparent 60%),radial-gradient(700px 420px at -10% 30%,#F6EBD6 0%,transparent 60%)}
+  background-image:radial-gradient(900px 500px at 100% -5%,#E3EAF4 0%,transparent 60%),radial-gradient(700px 420px at -10% 30%,#EEEDE6 0%,transparent 60%)}
 a{color:inherit}
-/* banner thu gọn – vàng phượng (dùng banner-phuong.css) */
-.top.gyp{max-width:1120px;margin:0 auto}
-.top.gyp.gyp-s{min-height:108px;padding:20px 24px}
-.top .gyp-sun{right:auto;left:33%;top:18%}
-@media (max-width:640px){.top .gyp-sun{left:auto;right:30%}}
-.top .gyp-in{flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:10px 16px;max-width:none!important;min-height:62px}
-.top .lg{width:50px;height:50px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px rgba(150,40,30,.25))}
-.ttl{flex:1 1 240px;min-width:0}
-.ttl small{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;color:#8A4B1F}
-.ttl b{display:block;font-family:var(--f-title);font-weight:900;font-size:24px;line-height:1.3;color:#B5361E;text-shadow:0 2px 0 rgba(255,240,210,.8)}
+/* banner thu gọn – cùng bộ với trang HSK3 3.0 */
+.top{position:relative;overflow:hidden;isolation:isolate;max-width:1120px;margin:0 auto;border-radius:20px;padding:18px 110px 18px 22px;min-height:104px;
+  background:linear-gradient(115deg,#FDFCF9 0%,#F7F8FB 55%,#E9EFF6 100%);box-shadow:0 10px 30px rgba(44,62,96,.12);border:1px solid #D6DCE6}
+.top::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(80,102,140,.45);border-radius:14px;pointer-events:none}
+.top::after{content:"";position:absolute;inset:11px;border:1px solid rgba(200,106,62,.28);border-radius:11px;pointer-events:none}
+.top .d{position:absolute;pointer-events:none;background:center top/contain no-repeat;z-index:-1}
+.top .d.sachet{right:36px;top:8px;width:32px;height:90px;background-image:url(anh/ngoc-boi.webp);transform-origin:50% 0;animation:sw 5s ease-in-out infinite;z-index:2}
+.top .d.cloud{right:62px;top:10px;width:110px;height:95px;background-image:url(anh/may.webp);opacity:.35;animation:dr 12s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes dr{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}
+.top .in{position:relative;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.top img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(150,40,30,.18))}
+.ttl{flex:1 1 260px;min-width:0}
+.ttl small{display:block;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--cu)}
+.ttl b{display:block;font-family:var(--f-title);font-weight:700;font-size:24px;line-height:1.3;color:var(--navy)}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:14px;color:#7A2E12;background:rgba(255,250,238,.9);border:1.5px solid #E2BE7E;border-radius:99px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 12px rgba(150,95,30,.12)}
-.btn:hover{background:#fff;border-color:#C98A3A}
+.btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:14px;color:var(--navy);background:#fff;border:1.5px solid #CCD6E4;border-radius:99px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 12px rgba(44,62,96,.08)}
+.btn:hover{background:var(--soft);border-color:var(--bl)}
 .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .wrap{max-width:1120px;margin:18px auto 0;display:flex;flex-direction:column;gap:16px}
 .page{position:relative;width:100%;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 8px 22px rgba(44,62,96,.12)}
@@ -46,8 +51,10 @@ a{color:inherit}
 .foot b{color:var(--ink);font-size:15px}
 @media (max-width:640px){
   body{padding:10px 8px 60px}
+  .top{border-radius:16px;padding:14px 56px 14px 16px;min-height:0}
   .ttl{flex:1 1 0}
-  .top .lg{width:40px;height:40px}
+  .top .d.sachet{right:14px;width:28px;height:79px}.top .d.cloud{display:none}
+  .top img{width:40px;height:40px}
   .ttl b{font-size:19px}
   .btn{padding:5px 11px;font-size:13.5px}
   .wrap{gap:10px;margin-top:12px}
@@ -55,7 +62,7 @@ a{color:inherit}
 }
 
 /* Trình chiếu */
-.btn.pvb{background:#B5361E;border-color:#B5361E;color:#fff}.btn.pvb:hover{background:#8A2A16;border-color:#8A2A16}
+.btn.pvb{background:var(--navy);border-color:var(--navy);color:#fff}.btn.pvb:hover{background:var(--blue);border-color:var(--blue)}
 html.pv,html.pv body{overflow:hidden!important;height:100%}
 html.pv body{background:#1B2538;padding:0}
 html.pv .top,html.pv .foot,html.pv .bar{display:none!important}
@@ -77,12 +84,11 @@ html.pr .page.last{break-after:auto;page-break-after:auto}
 html.pr .page canvas{border-radius:0}
 html.pr .page .pn{display:none}
 </style>
-<link rel="stylesheet" href="banner-phuong.css?v=1">
 </head>
 <body>
 <div class="bar"><i id="prog"></i></div>
-<header class="top gyp gyp-s"><i class="gyp-nha"></i><i class="gyp-sun"></i><svg class="gyp-land" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gypM1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B866" stop-opacity=".7"/><stop offset="1" stop-color="#E9C886" stop-opacity=".15"/></linearGradient><linearGradient id="gypM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A24E" stop-opacity=".8"/><stop offset="1" stop-color="#EBC98A" stop-opacity=".35"/></linearGradient></defs><path fill="url(#gypM1)" d="M0 84 C80 66 120 46 180 58 C230 68 260 36 320 42 C380 48 400 72 460 66 C540 56 560 30 640 36 C700 42 720 66 780 62 C860 54 880 22 950 28 C1010 34 1040 64 1100 58 C1150 52 1180 50 1200 52 V120 H0Z"/><path fill="url(#gypM2)" d="M0 100 C70 86 130 76 200 86 C260 94 300 80 360 84 C430 88 470 102 540 98 C620 92 660 78 730 86 C800 92 840 104 910 100 C980 96 1020 82 1090 88 C1140 92 1180 96 1200 94 V120 H0Z"/></svg><img class="gyp-hoa l" src="anh/mau-don-c.webp" alt=""><img class="gyp-hoa r" src="anh/mau-don-a.webp" alt=""><div class="gyp-fly" aria-hidden="true"><i class="gyp-bird"></i></div><div class="gyp-in in">
-  <img class="lg" src="logo.png" alt="Logo Guangyu Hanyu">
+<header class="top"><i class="d cloud"></i><i class="d sachet"></i><div class="in">
+  <img src="logo.png" alt="Logo Guangyu Hanyu">
   <div class="ttl"><small id="lv">Guangyu Hanyu</small><b id="tt">Bài giảng</b></div>
   <nav class="nav">
     <a class="btn" id="bHome" href="./">☰ Mục lục</a>
@@ -96,7 +102,7 @@ html.pr .page .pn{display:none}
 <main class="wrap gy-root" id="pages"></main>
 <div class="foot"><b>Guangyu Laoshi</b><br>Zalo 0358 840 411 · guangyuhanyu@gmail.com</div>
 
-<script src="danh-sach.js?v=6"></script>
+<script src="danh-sach.js?v=5"></script>
 <script>
 window.GY_PRINT_W=1040; /* bề rộng in cho khổ A4 ngang */
 addEventListener('beforeprint',function(){document.documentElement.classList.add('pr');});
@@ -159,10 +165,15 @@ pages[pages.length - 1].d.classList.add('last');
 
 
 /* ===== Chuyển trang & TRÌNH CHIẾU toàn màn hình =====
-   ← → / PageUp PageDown / Space: trang trước–sau · F hoặc nút ⛶: trình chiếu · Esc: thoát.
+   ← → / PageUp PageDown / Space: trang trước–sau · F hoặc nút ⛶: trình chiếu · Esc 2 lần liền: thoát.
    Trình chiếu chỉ phóng to bằng transform (không đổi bố cục) nên ghi chú của gy-tools vẫn đúng chỗ. */
 const html = document.documentElement;
-let pv = false, cur = 0, idleT = 0;
+let pv = false, cur = 0, idleT = 0, escT = 0;
+function escHint() {
+  let h = document.getElementById('escHint');
+  if (!h) { h = document.createElement('div'); h.id = 'escHint'; h.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:rgba(44,62,96,.92);color:#fff;font:600 14px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 14px;border-radius:10px;pointer-events:none'; h.textContent = 'Bấm Esc lần nữa để thoát trình chiếu'; document.body.appendChild(h); }
+  h.style.display = 'block'; clearTimeout(escHint.t); escHint.t = setTimeout(() => { h.style.display = 'none'; }, 1200);
+}
 const nav = document.createElement('div');
 nav.className = 'pvnav';
 nav.innerHTML = '<button type="button" data-d="-1" title="Trang trước (←)">‹</button><span id="pvN"></span><button type="button" data-d="1" title="Trang sau (→)">›</button><button type="button" data-x="1" title="Thoát trình chiếu (Esc)">✕</button>';
@@ -189,8 +200,7 @@ function enterPv() {
   cur = curPage();
   box.style.width = box.offsetWidth + 'px';           /* giữ nguyên bề rộng bố cục */
   pv = true; html.classList.add('pv');
-  const f = html.requestFullscreen || html.webkitRequestFullscreen;
-  if (f) { try { const r = f.call(html); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+  /* không dùng toàn màn hình kiểu trình duyệt vì Safari luôn thoát khi bấm Esc – Thầy bấm ⌃⌘F để Safari toàn màn hình */
   layoutPv(); wake();
 }
 function exitPv(keepFs) {
@@ -216,7 +226,160 @@ addEventListener('resize', layoutPv);
 addEventListener('mousemove', () => { if (pv) wake(); });
 const onFs = () => { if (pv && !(document.fullscreenElement || document.webkitFullscreenElement)) exitPv(true); else layoutPv(); };
 document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
-addEventListener('beforeprint', () => exitPv(true));
+
+/* ===== Phím K: lưu PDF giữ nguyên trang gốc + phủ đúng vị trí nét vẽ / chữ gõ của gy-tools =====
+   Không dùng hộp in của Safari (Safari dàn lại trang khi in nên ghi chú bị lệch). */
+let exporting = false;
+function gyToast(msg, ms) {
+  let h = document.getElementById('gyExpT');
+  if (!h) { h = document.createElement('div'); h.id = 'gyExpT'; h.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483001;background:rgba(44,62,96,.94);color:#fff;font:600 14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 16px;border-radius:12px;pointer-events:none;max-width:90vw;text-align:center'; document.body.appendChild(h); }
+  h.textContent = msg; h.style.display = 'block'; clearTimeout(gyToast.t); if (ms) gyToast.t = setTimeout(() => { h.style.display = 'none'; }, ms);
+}
+function loadPdfLib() {
+  if (window.PDFLib) return Promise.resolve(window.PDFLib);
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.onload = () => res(window.PDFLib); s.onerror = () => rej(new Error('Không tải được thư viện PDF')); document.head.appendChild(s); });
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function drawOverlay(pg, K) {
+  const pr = pg.d.getBoundingClientRect();
+  const W = Math.round(pr.width * K), H = Math.round(pr.height * K), f = W / pr.width;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'); let any = false;
+  /* nét vẽ, dạ quang, dấu ✓ ✗ */
+  document.querySelectorAll('.gyInkL svg path').forEach(p => {
+    const d = p.getAttribute('d'); if (!d) return;
+    const r = p.getBoundingClientRect(), sw = +(p.getAttribute('stroke-width') || 2);
+    if (r.right < pr.left - sw || r.left > pr.right + sw || r.bottom < pr.top - sw || r.top > pr.bottom + sw) return;
+    const m = p.getScreenCTM(); if (!m) return;
+    c.save();
+    c.setTransform(f * m.a, f * m.b, f * m.c, f * m.d, f * (m.e - pr.left), f * (m.f - pr.top));
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = sw;
+    c.strokeStyle = p.getAttribute('stroke') || '#000';
+    const op = p.getAttribute('stroke-opacity'); c.globalAlpha = op == null ? 1 : +op;
+    c.stroke(new Path2D(d)); c.restore(); any = true;
+  });
+  /* chữ gõ (kèm pinyin) – vẽ từng chữ đúng chỗ đang hiện trên màn hình */
+  document.querySelectorAll('.gyNote').forEach(w => {
+    const wr = w.getBoundingClientRect();
+    if (wr.right < pr.left || wr.left > pr.right || wr.bottom < pr.top || wr.top > pr.bottom) return;
+    const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = tw.nextNode())) {
+      const el = n.parentElement; if (!el || el.closest('.gyNh')) continue;
+      const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      let hide = false; for (let a = el; a && a !== w; a = a.parentElement) { if (getComputedStyle(a).display === 'none') { hide = true; break; } } if (hide) continue;
+      const txt = n.textContent, rg = document.createRange();
+      c.save(); c.setTransform(f, 0, 0, f, 0, 0);
+      c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      c.fillStyle = cs.color; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const chars = [...txt]; let off = 0;
+      for (const ch of chars) {
+        rg.setStart(n, off); rg.setEnd(n, off + ch.length); off += ch.length;
+        if (!ch.trim()) continue;
+        const rr = rg.getClientRects()[0]; if (!rr || !rr.width) continue;
+        c.fillText(ch, rr.left + rr.width / 2 - pr.left, rr.top + rr.height / 2 - pr.top); any = true;
+      }
+      c.restore();
+    }
+  });
+  return any ? cv : null;
+}
+function pageHasInk(pg) {
+  const pr = pg.d.getBoundingClientRect(), hit = r => r.width + r.height > 0 && !(r.right < pr.left || r.left > pr.right || r.bottom < pr.top || r.top > pr.bottom);
+  for (const p of document.querySelectorAll('.gyInkL svg path')) if (p.getAttribute('d') && hit(p.getBoundingClientRect())) return true;
+  for (const w of document.querySelectorAll('.gyNote')) if (hit(w.getBoundingClientRect())) return true;
+  return false;
+}
+function parsePages(s, n) {
+  const out = new Set();
+  for (const part of String(s).replace(/[，、;；]/g, ',').split(',')) {
+    const m = part.trim().match(/^(\d+)\s*(?:[-–~đến]+\s*(\d+))?$/); if (!part.trim()) continue; if (!m) return null;
+    let a = +m[1], b = m[2] ? +m[2] : a; if (a > b) [a, b] = [b, a];
+    if (a < 1 || b > n) return null; for (let i = a; i <= b; i++) out.add(i - 1);
+  }
+  return out.size ? [...out].sort((a, b) => a - b) : null;
+}
+function shortList(ix) { /* [1,2,3,6] → "2–4, 7" */
+  const r = []; for (let i = 0; i < ix.length; i++) { let j = i; while (j + 1 < ix.length && ix[j + 1] === ix[j] + 1) j++; r.push(j > i ? (ix[i] + 1) + '–' + (ix[j] + 1) : '' + (ix[i] + 1)); i = j; } return r.join(', ');
+}
+let dlg = null;
+window.GY_EXPORT = function () {
+  if (exporting || dlg) return;
+  const N = pages.length, curI = pv ? cur : curPage(), inked = pages.map((p, i) => pageHasInk(p) ? i : -1).filter(i => i >= 0);
+  dlg = document.createElement('div');
+  dlg.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,28,44,.45);display:grid;place-items:center;font-family:var(--f-body),"Be Vietnam Pro",system-ui,sans-serif';
+  const opt = (v, label, sub, dis) => '<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:' + (dis ? 'default' : 'pointer') + ';opacity:' + (dis ? .45 : 1) + '"><input type="radio" name="gyR" value="' + v + '"' + (dis ? ' disabled' : '') + ' style="margin-top:4px;accent-color:#CF3D2F"><span><b style="font-size:15px;color:#2C3E60">' + label + '</b>' + (sub ? '<br><small style="color:#6B7A90">' + sub + '</small>' : '') + '</span></label>';
+  dlg.innerHTML = '<div style="background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:18px 18px 14px;width:min(420px,92vw)">'
+    + '<div style="font:700 19px/1.3 var(--f-title),Lora,serif;color:#2C3E60;margin:0 4px 8px">Lưu PDF kèm ghi chú</div>'
+    + opt('cur', 'Trang đang xem', 'Trang ' + (curI + 1), false)
+    + opt('ink', 'Các trang có ghi chú', inked.length ? inked.length + ' trang: ' + shortList(inked) : 'Chưa có trang nào có ghi chú', !inked.length)
+    + opt('all', 'Tất cả ' + N + ' trang', '', false)
+    + opt('pick', 'Chọn trang', '<input id="gyPick" placeholder="vd: 2-5, 8" style="margin-top:6px;width:200px;font:15px var(--f-body),system-ui;padding:6px 10px;border:1.5px solid #CCD6E4;border-radius:8px;outline:none"> <span id="gyPickErr" style="color:#CF3D2F"></span>', false)
+    + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" data-x="0" style="font:600 14px var(--f-body),system-ui;padding:8px 16px;border-radius:99px;border:1.5px solid #CCD6E4;background:#fff;color:#2C3E60;cursor:pointer">Huỷ</button><button type="button" data-x="1" style="font:700 14px var(--f-body),system-ui;padding:8px 18px;border-radius:99px;border:0;background:#CF3D2F;color:#fff;cursor:pointer">Lưu PDF</button></div>'
+    + '<div style="font-size:12px;color:#8A97AA;margin:8px 4px 0">Enter: lưu · Esc: huỷ</div></div>';
+  document.body.appendChild(dlg);
+  const pick = dlg.querySelector('#gyPick'), err = dlg.querySelector('#gyPickErr');
+  const setR = v => { const r = dlg.querySelector('input[value="' + v + '"]'); if (r) r.checked = true; };
+  setR(inked.length ? 'ink' : 'cur');
+  pick.addEventListener('focus', () => setR('pick')); pick.addEventListener('input', () => { setR('pick'); err.textContent = ''; });
+  const close = () => { if (dlg) { dlg.remove(); dlg = null; } };
+  const go = () => {
+    const v = (dlg.querySelector('input[name="gyR"]:checked') || {}).value; let ix, tag;
+    if (v === 'cur') { ix = [curI]; tag = 'trang ' + (curI + 1); }
+    else if (v === 'ink') { ix = inked; tag = 'ghi chú'; }
+    else if (v === 'all') { ix = pages.map((_, i) => i); tag = 'ghi chú'; }
+    else { ix = parsePages(pick.value, N); if (!ix) { err.textContent = 'Số trang từ 1 đến ' + N; pick.focus(); return; } tag = 'trang ' + shortList(ix); }
+    close(); exportPages(ix, tag);
+  };
+  dlg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.dataset.x === '1' ? go() : close(); } else if (e.target === dlg) close(); });
+  dlg.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); go(); } else if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  setTimeout(() => { const r = dlg && dlg.querySelector('input[name="gyR"]:checked'); if (r) r.focus(); }, 30);
+};
+async function exportPages(ix, tag) {
+  if (exporting) return; exporting = true;
+  const wasPv = pv, c0 = cur;
+  try {
+    gyToast('Đang tạo PDF kèm ghi chú…');
+    if (pv) exitPv(true);
+    await sleep(120);
+    try { await document.fonts.ready; } catch (e) {}
+    const lib = await loadPdfLib();
+    const bytes = await (await fetch(file)).arrayBuffer();
+    const src = await lib.PDFDocument.load(bytes, { ignoreEncryption: true });
+    const doc = await lib.PDFDocument.create();
+    const cp = await doc.copyPages(src, ix); cp.forEach(p => doc.addPage(p));
+    const dp = doc.getPages();
+    for (let k = 0; k < ix.length; k++) {
+      const i = ix[k];
+      gyToast('Đang tạo PDF kèm ghi chú… ' + (k + 1) + ' / ' + ix.length);
+      const ov = drawOverlay(pages[i], 3);
+      if (!ov) continue;
+      const blob = await new Promise(r => ov.toBlob(r, 'image/png'));
+      const png = await doc.embedPng(await blob.arrayBuffer());
+      const pgx = dp[k], cb = pgx.getCropBox ? pgx.getCropBox() : { x: 0, y: 0, ...pgx.getSize() };
+      pgx.drawImage(png, { x: cb.x, y: cb.y, width: cb.width, height: cb.height });
+      await sleep(0);
+    }
+    const out = await doc.save();
+    try { const t0 = src.getTitle && src.getTitle(); doc.setTitle(document.title); } catch (e) {}
+    const name = (document.title.replace(/\s*·\s*Guangyu Hanyu$/, '') || 'bai-giang').replace(/[\\/:*?"<>|]+/g, '-') + ' (' + tag + ').pdf';
+    const url = URL.createObjectURL(new Blob([out], { type: 'application/pdf' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    gyToast('Đã lưu “' + name + '” vào thư mục Tải về', 4000);
+  } catch (e) {
+    gyToast('Không tạo được PDF: ' + (e && e.message || e), 5000);
+  } finally {
+    exporting = false;
+    if (wasPv) { enterPv(); cur = c0; layoutPv(); }
+  }
+}
+
+/* gy-tools gọi 'gy-preprint' trước khi đo bố cục để in (phím K) → thoát trình chiếu trước, in xong quay lại */
+let pvBeforePrint = false;
+addEventListener('gy-preprint', () => { if (pv) { pvBeforePrint = true; exitPv(true); } });
+addEventListener('gy-postprint', () => { if (pvBeforePrint) { pvBeforePrint = false; setTimeout(() => { const c = cur; enterPv(); cur = c; layoutPv(); }, 60); } });
+addEventListener('beforeprint', () => { if (pv) { pvBeforePrint = true; exitPv(true); } });
 /* bắt phím trước gy-tools (đăng ký trước nên chạy trước) */
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -225,7 +388,10 @@ addEventListener('keydown', e => {
   if (k === 'ArrowRight' || k === 'PageDown' || (pv && (k === ' ' || k === 'ArrowDown'))) step(1);
   else if (k === 'ArrowLeft' || k === 'PageUp' || (pv && k === 'ArrowUp')) step(-1);
   else if (k === 'f' || k === 'F') { pv ? exitPv() : enterPv(); }
-  else if (k === 'Escape' && pv && !html.classList.contains('gyAct')) exitPv();
+  else if (k === 'Escape' && pv && !html.classList.contains('gyAct') && !html.classList.contains('gyLzOn')) {
+    /* Esc dùng để xong ô chữ / về con trỏ, nên thoát trình chiếu phải bấm Esc 2 lần liền */
+    if (Date.now() - escT < 900) { escT = 0; exitPv(); } else { escT = Date.now(); escHint(); }
+  }
   else if (pv && k === 'Home') { cur = 0; layoutPv(); }
   else if (pv && k === 'End') { cur = pages.length - 1; layoutPv(); }
   else done = false;
